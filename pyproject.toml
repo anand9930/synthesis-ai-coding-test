@@ -1,0 +1,39 @@
+[project]
+name = "synthesis"
+version = "0.1.0"
+description = "Synthesis AI Engineer Coding Test"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "huggingface-hub>=0.26.0",
+    "pydantic-settings>=2.5.0",
+    "numpy>=2.0",
+    "sentence-transformers>=3.0",
+    "urllib3>=2.0",  # huggingface_hub's Together provider imports urllib3.filepost at module load but doesn't declare it; pin here to keep installs deterministic
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+]
+
+[tool.pytest.ini_options]
+python_files = ["tests.py"]
+asyncio_mode = "auto"
+testpaths = ["q1_decorators", "q2_metaclass", "q3_vector_store"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.coverage.run]
+source = ["q1_decorators", "q2_metaclass", "q3_vector_store", "q4_rag_pipeline", "q5_prompt_engineering"]
+omit = ["**/tests.py", "**/demo.py"]

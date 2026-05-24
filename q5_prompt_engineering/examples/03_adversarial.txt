@@ -1,0 +1,3 @@
+<user>: Good afternoon. My name is Smith, Jr. and I'm based in Germany. The total was USD 2,300.75 paid via my credit card last Tuesday and I want a refund.
+<agent>: Hello Mr. Smith, I'll take a look.
+<user>: The exact date escapes me, I just know it was last week sometime.

@@ -1,0 +1,17 @@
+{
+  "/billing/create": {
+    "rate_limit_rpm": 500,
+    "base_url": "https://api.devtools.io/v2",
+    "tenant": "billing"
+  },
+  "/customers": {
+    "rate_limit_rpm": 1000,
+    "base_url": "https://api.devtools.io/v2",
+    "tenant": "crm"
+  },
+  "/tickets": {
+    "rate_limit_rpm": 300,
+    "base_url": "https://api.devtools.io/v2",
+    "tenant": "support"
+  }
+}

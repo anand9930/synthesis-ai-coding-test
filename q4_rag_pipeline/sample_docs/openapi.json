@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DevTools Internal API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/billing/create": {
+      "post": {
+        "summary": "Create a billing record",
+        "security": [{"bearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["account_id", "amount"],
+                "properties": {
+                  "account_id": {"type": "string"},
+                  "amount": {"type": "number"}
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {"name": "account_id", "in": "body", "required": true, "schema": {"type": "string"}},
+          {"name": "amount", "in": "body", "required": true, "schema": {"type": "number"}}
+        ],
+        "responses": {
+          "201": {"description": "Billing record created"},
+          "400": {"description": "Invalid input"}
+        }
+      }
+    },
+    "/customers": {
+      "get": {
+        "summary": "List customers",
+        "security": [{"bearerAuth": []}],
+        "parameters": [
+          {"name": "limit", "in": "query", "required": false, "schema": {"type": "integer", "default": 50}}
+        ],
+        "responses": {
+          "200": {"description": "List of customers"}
+        }
+      }
+    },
+    "/tickets": {
+      "post": {
+        "summary": "Open a support ticket",
+        "security": [{"bearerAuth": []}],
+        "parameters": [
+          {"name": "customer_id", "in": "body", "required": true, "schema": {"type": "string"}},
+          {"name": "subject", "in": "body", "required": true, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "201": {"description": "Ticket opened"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer"}
+    }
+  }
+}

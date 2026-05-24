@@ -1,0 +1,3 @@
+<user>: Hello, I'm Carlos Mendes. I'm calling from Brazil. I noticed 500 was withdrawn via bank transfer but I'm not sure when exactly, sometime last month I think.
+<agent>: Hi Carlos, no problem. Can you check your statement?
+<user>: I'll have to look. Not sure of the date.
